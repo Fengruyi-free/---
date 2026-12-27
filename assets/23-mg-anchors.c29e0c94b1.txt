@@ -1,0 +1,1944 @@
+{
+ "_readme": "清河志臻小游戏锚点。由 Opus 技术指导生成，并用 walk.mjs 的 terrain(data).floor/step 做过验证。数据集与 build.cjs 打进网页的相同：blocks+stadium+paths+routes+trees+lamps+collision.json，再加 outputs/V6-路线重做/red/red.json 的 collision。小游戏只能读本文件，禁止引用 GLB 节点名或 ID。",
+ "schemaVersion": 1,
+ "coordinateSystem": {
+  "space": "three.js world",
+  "units": "m",
+  "x": "east +",
+  "z": "south +",
+  "y": "up +",
+  "fromMap": "world.x = map.x, world.z = -map.y（blocks.json/paths.json/routes.json 用 map 坐标）",
+  "angles": "yaw in radians, 0 = facing +z (south), PI/2 = facing +x (east), PI = facing -z (north)（与 Object3D.rotation.y 相同）",
+  "heights": "h = terrain.floor(x,z,0.18) 的返回值（脚底高度），角色 y = h"
+ },
+ "snapPolicy": {
+  "defaultMaxRadius": 3,
+  "clearanceRadius": 0.35,
+  "rule": "运行时对每个点调用 floor()；为 null 或四向 0.35 m 净空不足时按 0.25 m 步长螺旋搜索到 maxRadius；仍失败则禁用该锚点并 console.warn（不得 console.error）。区域在运行时随机采样，floor 为 null 的样本丢弃。"
+ },
+ "modelFingerprint": {
+  "geometry": 32,
+  "collision": 493,
+  "trees": 3130,
+  "lamps": 203,
+  "paths": 314,
+  "routes": 19,
+  "note": "运行时若与 host.api.data 计数不一致，仅提示 info 并依赖吸附，不报错"
+ },
+ "buildings": [
+  {
+   "id": "lixing",
+   "name": "励行楼",
+   "center": [91.74,-207.55],
+   "size": [90.07,24.31],
+   "doors": [
+    {
+     "id": "lixing.N62",
+     "side": "N",
+     "x": 61.76,
+     "z": -218.26
+    },
+    {
+     "id": "lixing.N96",
+     "side": "N",
+     "x": 96.02,
+     "z": -218.26
+    },
+    {
+     "id": "lixing.N122",
+     "side": "N",
+     "x": 121.73,
+     "z": -218.26
+    },
+    {
+     "id": "lixing.S62",
+     "side": "S",
+     "x": 61.76,
+     "z": -196.84
+    },
+    {
+     "id": "lixing.S96",
+     "side": "S",
+     "x": 96.02,
+     "z": -196.84
+    },
+    {
+     "id": "lixing.S122",
+     "side": "S",
+     "x": 121.73,
+     "z": -196.84
+    },
+    {
+     "id": "lixing.E",
+     "side": "E",
+     "x": 139.56,
+     "z": -207.5479,
+     "note": "13_门厅平台 东端门厅"
+    }
+   ],
+   "spawns": [
+    {
+     "id": "spawn.lixing.N62",
+     "x": 61.76,
+     "z": -222.9,
+     "h": 0.02,
+     "door": "lixing.N62",
+     "face": 3.141592653589793,
+     "raceDistance": 302.2
+    },
+    {
+     "id": "spawn.lixing.N96",
+     "x": 96.02,
+     "z": -222.9,
+     "h": 0.02,
+     "door": "lixing.N96",
+     "face": 3.141592653589793,
+     "raceDistance": 337.2
+    },
+    {
+     "id": "spawn.lixing.N122",
+     "x": 121.73,
+     "z": -222.9,
+     "h": 0.02,
+     "door": "lixing.N122",
+     "face": 3.141592653589793,
+     "raceDistance": 362.2
+    },
+    {
+     "id": "spawn.lixing.S62",
+     "x": 64.01,
+     "z": -192.2,
+     "h": 0.02,
+     "door": "lixing.S62",
+     "face": 0,
+     "snappedFrom": [61.76,-192.2],
+     "raceDistance": 456.2
+    },
+    {
+     "id": "spawn.lixing.S96",
+     "x": 96.02,
+     "z": -192.2,
+     "h": 0.02,
+     "door": "lixing.S96",
+     "face": 0,
+     "raceDistance": 424.2
+    },
+    {
+     "id": "spawn.lixing.S122",
+     "x": 121.73,
+     "z": -192.2,
+     "h": 0.02,
+     "door": "lixing.S122",
+     "face": 0,
+     "raceDistance": 413.2
+    },
+    {
+     "id": "spawn.lixing.E",
+     "x": 141.2,
+     "z": -207.55,
+     "h": 0.15,
+     "door": "lixing.E",
+     "face": 1.5707963267948966,
+     "raceDistance": 392.6
+    }
+   ],
+   "crowdBands": [
+    {
+     "id": "band.lixing.N",
+     "rect": [50,-226.1479,134,-221.6479],
+     "walkRatio": 1,
+     "side": "N"
+    },
+    {
+     "id": "band.lixing.S",
+     "rect": [50,-193.4479,134,-188.9479],
+     "walkRatio": 0.833,
+     "side": "S"
+    }
+   ]
+  },
+  {
+   "id": "lixue",
+   "name": "励学楼",
+   "center": [91.74,-137.97],
+   "size": [90.07,24.31],
+   "doors": [
+    {
+     "id": "lixue.N62",
+     "side": "N",
+     "x": 61.76,
+     "z": -148.68
+    },
+    {
+     "id": "lixue.N96",
+     "side": "N",
+     "x": 96.02,
+     "z": -148.68
+    },
+    {
+     "id": "lixue.N122",
+     "side": "N",
+     "x": 121.73,
+     "z": -148.68
+    },
+    {
+     "id": "lixue.S62",
+     "side": "S",
+     "x": 61.76,
+     "z": -127.26
+    },
+    {
+     "id": "lixue.S96",
+     "side": "S",
+     "x": 96.02,
+     "z": -127.26
+    },
+    {
+     "id": "lixue.S122",
+     "side": "S",
+     "x": 121.73,
+     "z": -127.26
+    },
+    {
+     "id": "lixue.E",
+     "side": "E",
+     "x": 139.56,
+     "z": -137.9681,
+     "note": "13_门厅平台 东端门厅"
+    }
+   ],
+   "spawns": [
+    {
+     "id": "spawn.lixue.N62",
+     "x": 64.01,
+     "z": -153.32,
+     "h": 0.02,
+     "door": "lixue.N62",
+     "face": 3.141592653589793,
+     "snappedFrom": [61.76,-153.32],
+     "raceDistance": 440
+    },
+    {
+     "id": "spawn.lixue.N96",
+     "x": 96.02,
+     "z": -153.32,
+     "h": 0.02,
+     "door": "lixue.N96",
+     "face": 3.141592653589793,
+     "raceDistance": 408
+    },
+    {
+     "id": "spawn.lixue.N122",
+     "x": 121.73,
+     "z": -153.32,
+     "h": 0.02,
+     "door": "lixue.N122",
+     "face": 3.141592653589793,
+     "raceDistance": 383
+    },
+    {
+     "id": "spawn.lixue.S62",
+     "x": 64.01,
+     "z": -122.62,
+     "h": 0.02,
+     "door": "lixue.S62",
+     "face": 0,
+     "snappedFrom": [61.76,-122.62],
+     "raceDistance": 389.4
+    },
+    {
+     "id": "spawn.lixue.S96",
+     "x": 96.02,
+     "z": -122.62,
+     "h": 0.02,
+     "door": "lixue.S96",
+     "face": 0,
+     "raceDistance": 357.4
+    },
+    {
+     "id": "spawn.lixue.S122",
+     "x": 121.73,
+     "z": -122.62,
+     "h": 0.02,
+     "door": "lixue.S122",
+     "face": 0,
+     "raceDistance": 342.4
+    },
+    {
+     "id": "spawn.lixue.E",
+     "x": 141.2,
+     "z": -137.97,
+     "h": 0.15,
+     "door": "lixue.E",
+     "face": 1.5707963267948966,
+     "raceDistance": 349.9
+    }
+   ],
+   "crowdBands": [
+    {
+     "id": "band.lixue.N",
+     "rect": [50,-156.5681,134,-152.0681],
+     "walkRatio": 0.833,
+     "side": "N"
+    },
+    {
+     "id": "band.lixue.S",
+     "rect": [50,-123.8681,134,-119.3681],
+     "walkRatio": 0.833,
+     "side": "S"
+    }
+   ]
+  },
+  {
+   "id": "lizhi",
+   "name": "励志楼",
+   "center": [91.74,-75.54],
+   "size": [90.07,24.31],
+   "doors": [
+    {
+     "id": "lizhi.N62",
+     "side": "N",
+     "x": 61.76,
+     "z": -86.24
+    },
+    {
+     "id": "lizhi.N96",
+     "side": "N",
+     "x": 96.02,
+     "z": -86.24
+    },
+    {
+     "id": "lizhi.N122",
+     "side": "N",
+     "x": 121.73,
+     "z": -86.24
+    },
+    {
+     "id": "lizhi.S62",
+     "side": "S",
+     "x": 61.76,
+     "z": -64.83
+    },
+    {
+     "id": "lizhi.S96",
+     "side": "S",
+     "x": 96.02,
+     "z": -64.83
+    },
+    {
+     "id": "lizhi.S122",
+     "side": "S",
+     "x": 121.73,
+     "z": -64.83
+    },
+    {
+     "id": "lizhi.E",
+     "side": "E",
+     "x": 139.56,
+     "z": -75.537,
+     "note": "13_门厅平台 东端门厅"
+    }
+   ],
+   "spawns": [
+    {
+     "id": "spawn.lizhi.N62",
+     "x": 64.01,
+     "z": -90.89,
+     "h": 0.02,
+     "door": "lizhi.N62",
+     "face": 3.141592653589793,
+     "snappedFrom": [61.76,-90.89],
+     "raceDistance": 376.2
+    },
+    {
+     "id": "spawn.lizhi.N96",
+     "x": 96.02,
+     "z": -90.89,
+     "h": 0.02,
+     "door": "lizhi.N96",
+     "face": 3.141592653589793,
+     "raceDistance": 344.2
+    },
+    {
+     "id": "spawn.lizhi.N122",
+     "x": 121.73,
+     "z": -90.89,
+     "h": 0.02,
+     "door": "lizhi.N122",
+     "face": 3.141592653589793,
+     "raceDistance": 319.2
+    },
+    {
+     "id": "spawn.lizhi.S62",
+     "x": 61.76,
+     "z": -60.19,
+     "h": 0.02,
+     "door": "lizhi.S62",
+     "face": 0,
+     "raceDistance": 195.9
+    },
+    {
+     "id": "spawn.lizhi.S96",
+     "x": 96.02,
+     "z": -60.19,
+     "h": 0.02,
+     "door": "lizhi.S96",
+     "face": 0,
+     "raceDistance": 230.9
+    },
+    {
+     "id": "spawn.lizhi.S122",
+     "x": 121.73,
+     "z": -60.19,
+     "h": 0.02,
+     "door": "lizhi.S122",
+     "face": 0,
+     "raceDistance": 255.9
+    },
+    {
+     "id": "spawn.lizhi.E",
+     "x": 141.2,
+     "z": -75.54,
+     "h": 0.15,
+     "door": "lizhi.E",
+     "face": 1.5707963267948966,
+     "raceDistance": 287.9
+    }
+   ],
+   "crowdBands": [
+    {
+     "id": "band.lizhi.N",
+     "rect": [50,-94.137,134,-89.637],
+     "walkRatio": 0.833,
+     "side": "N"
+    },
+    {
+     "id": "band.lizhi.S",
+     "rect": [50,-61.437000000000005,134,-56.937000000000005],
+     "walkRatio": 0.964,
+     "side": "S"
+    }
+   ]
+  },
+  {
+   "id": "boxue",
+   "name": "博学楼",
+   "center": [91.74,79.83],
+   "size": [90.07,24.31],
+   "doors": [
+    {
+     "id": "boxue.N96",
+     "side": "N",
+     "x": 96.02,
+     "z": 69.12
+    },
+    {
+     "id": "boxue.S62",
+     "side": "S",
+     "x": 61.76,
+     "z": 90.53
+    },
+    {
+     "id": "boxue.S96",
+     "side": "S",
+     "x": 96.02,
+     "z": 90.53
+    },
+    {
+     "id": "boxue.S122",
+     "side": "S",
+     "x": 121.73,
+     "z": 90.53
+    }
+   ],
+   "spawns": [
+    {
+     "id": "spawn.boxue.N96",
+     "x": 96.02,
+     "z": 64.48,
+     "h": 0.02,
+     "door": "boxue.N96",
+     "face": 3.141592653589793,
+     "raceDistance": 233.4
+    },
+    {
+     "id": "spawn.boxue.S62",
+     "x": 64.01,
+     "z": 95.18,
+     "h": 0.02,
+     "door": "boxue.S62",
+     "face": 0,
+     "snappedFrom": [61.76,95.18],
+     "raceDistance": 377.4
+    },
+    {
+     "id": "spawn.boxue.S96",
+     "x": 96.02,
+     "z": 95.18,
+     "h": 0.15,
+     "door": "boxue.S96",
+     "face": 0,
+     "raceDistance": 345.4
+    },
+    {
+     "id": "spawn.boxue.S122",
+     "x": 121.73,
+     "z": 95.18,
+     "h": 0.15,
+     "door": "boxue.S122",
+     "face": 0,
+     "raceDistance": 320.4
+    }
+   ],
+   "crowdBands": [
+    {
+     "id": "band.boxue.N",
+     "rect": [50,61.2261,134,65.7261],
+     "walkRatio": 1,
+     "side": "N"
+    },
+    {
+     "id": "band.boxue.S",
+     "rect": [50,93.92609999999999,134,98.42609999999999],
+     "walkRatio": 0.827,
+     "side": "S"
+    }
+   ]
+  },
+  {
+   "id": "nanzhong",
+   "name": "南院中楼",
+   "center": [91.74,149.41],
+   "size": [90.07,24.31],
+   "doors": [
+    {
+     "id": "nanzhong.N62",
+     "side": "N",
+     "x": 61.76,
+     "z": 138.7
+    },
+    {
+     "id": "nanzhong.N96",
+     "side": "N",
+     "x": 96.02,
+     "z": 138.7
+    },
+    {
+     "id": "nanzhong.N122",
+     "side": "N",
+     "x": 121.73,
+     "z": 138.7
+    },
+    {
+     "id": "nanzhong.S62",
+     "side": "S",
+     "x": 61.76,
+     "z": 160.11
+    },
+    {
+     "id": "nanzhong.S96",
+     "side": "S",
+     "x": 96.02,
+     "z": 160.11
+    },
+    {
+     "id": "nanzhong.S122",
+     "side": "S",
+     "x": 121.73,
+     "z": 160.11
+    }
+   ],
+   "spawns": [
+    {
+     "id": "spawn.nanzhong.N62",
+     "x": 64.01,
+     "z": 134.06,
+     "h": 0.02,
+     "door": "nanzhong.N62",
+     "face": 3.141592653589793,
+     "snappedFrom": [61.76,134.06],
+     "raceDistance": 393.6
+    },
+    {
+     "id": "spawn.nanzhong.N96",
+     "x": 96.02,
+     "z": 134.06,
+     "h": 0.02,
+     "door": "nanzhong.N96",
+     "face": 3.141592653589793,
+     "raceDistance": 363.3
+    },
+    {
+     "id": "spawn.nanzhong.N122",
+     "x": 121.73,
+     "z": 134.06,
+     "h": 0.02,
+     "door": "nanzhong.N122",
+     "face": 3.141592653589793,
+     "raceDistance": 351.2
+    },
+    {
+     "id": "spawn.nanzhong.S62",
+     "x": 64.01,
+     "z": 164.76,
+     "h": 0.02,
+     "door": "nanzhong.S62",
+     "face": 0,
+     "snappedFrom": [61.76,164.76],
+     "raceDistance": 447
+    },
+    {
+     "id": "spawn.nanzhong.S96",
+     "x": 96.02,
+     "z": 164.76,
+     "h": 0.02,
+     "door": "nanzhong.S96",
+     "face": 0,
+     "raceDistance": 415
+    },
+    {
+     "id": "spawn.nanzhong.S122",
+     "x": 121.73,
+     "z": 164.76,
+     "h": 0.02,
+     "door": "nanzhong.S122",
+     "face": 0,
+     "raceDistance": 390
+    }
+   ],
+   "crowdBands": [
+    {
+     "id": "band.nanzhong.N",
+     "rect": [50,130.8059,134,135.3059],
+     "walkRatio": 0.833,
+     "side": "N"
+    },
+    {
+     "id": "band.nanzhong.S",
+     "rect": [50,163.5059,134,168.0059],
+     "walkRatio": 0.833,
+     "side": "S"
+    }
+   ]
+  },
+  {
+   "id": "nannan",
+   "name": "南院南楼",
+   "center": [91.74,211.84],
+   "size": [90.07,24.31],
+   "doors": [
+    {
+     "id": "nannan.N62",
+     "side": "N",
+     "x": 61.76,
+     "z": 201.13
+    },
+    {
+     "id": "nannan.N96",
+     "side": "N",
+     "x": 96.02,
+     "z": 201.13
+    },
+    {
+     "id": "nannan.N122",
+     "side": "N",
+     "x": 121.73,
+     "z": 201.13
+    },
+    {
+     "id": "nannan.S62",
+     "side": "S",
+     "x": 61.76,
+     "z": 222.54
+    },
+    {
+     "id": "nannan.S96",
+     "side": "S",
+     "x": 96.02,
+     "z": 222.54
+    },
+    {
+     "id": "nannan.S122",
+     "side": "S",
+     "x": 121.73,
+     "z": 222.54
+    }
+   ],
+   "spawns": [
+    {
+     "id": "spawn.nannan.N62",
+     "x": 64.01,
+     "z": 196.49,
+     "h": 0.02,
+     "door": "nannan.N62",
+     "face": 3.141592653589793,
+     "snappedFrom": [61.76,196.49],
+     "raceDistance": 460.3
+    },
+    {
+     "id": "spawn.nannan.N96",
+     "x": 96.02,
+     "z": 196.49,
+     "h": 0.02,
+     "door": "nannan.N96",
+     "face": 3.141592653589793,
+     "raceDistance": 428.9
+    },
+    {
+     "id": "spawn.nannan.N122",
+     "x": 121.73,
+     "z": 196.49,
+     "h": 0.02,
+     "door": "nannan.N122",
+     "face": 3.141592653589793,
+     "raceDistance": 413.2
+    },
+    {
+     "id": "spawn.nannan.S62",
+     "x": 61.76,
+     "z": 227.19,
+     "h": 0.02,
+     "door": "nannan.S62",
+     "face": 0,
+     "raceDistance": 308
+    },
+    {
+     "id": "spawn.nannan.S96",
+     "x": 96.02,
+     "z": 227.19,
+     "h": 0.02,
+     "door": "nannan.S96",
+     "face": 0,
+     "raceDistance": 343
+    },
+    {
+     "id": "spawn.nannan.S122",
+     "x": 121.73,
+     "z": 227.19,
+     "h": 0.02,
+     "door": "nannan.S122",
+     "face": 0,
+     "raceDistance": 368
+    }
+   ],
+   "crowdBands": [
+    {
+     "id": "band.nannan.N",
+     "rect": [50,193.2371,134,197.7371],
+     "walkRatio": 0.83,
+     "side": "N"
+    },
+    {
+     "id": "band.nannan.S",
+     "rect": [50,225.9371,134,230.4371],
+     "walkRatio": 1,
+     "side": "S"
+    }
+   ]
+  }
+ ],
+ "canteen": {
+  "doors": [
+   {
+    "id": "canteen.door.N1",
+    "x": -127,
+    "z": -28.51,
+    "h": 0.3,
+    "key": "N1",
+    "openingCenter": [-128.15,-28.51],
+    "openingWidth": 6,
+    "desc": "北门廊·内侧门（靠立面中线）",
+    "oralLabel": "右中门A",
+    "featured": true,
+    "finishBox": [-128.4,-31.41,-124.6,-25.61]
+   },
+   {
+    "id": "canteen.door.N2",
+    "x": -127,
+    "z": -35.05,
+    "h": 0.3,
+    "key": "N2",
+    "openingCenter": [-128.15,-35.05],
+    "openingWidth": 6,
+    "desc": "北门廊·中门＝食堂正门",
+    "oralLabel": "正门",
+    "featured": true,
+    "finishBox": [-128.4,-37.95,-124.6,-32.15]
+   },
+   {
+    "id": "canteen.door.N3",
+    "x": -126.5,
+    "z": -41.58,
+    "h": 0.3,
+    "snappedFrom": [-127,-41.58],
+    "key": "N3",
+    "openingCenter": [-128.15,-41.58],
+    "openingWidth": 6,
+    "desc": "北门廊·外侧门",
+    "oralLabel": "右中门B",
+    "featured": true,
+    "finishBox": [-128.4,-44.48,-124.6,-38.68]
+   },
+   {
+    "id": "canteen.door.S1",
+    "x": -127,
+    "z": 26.12,
+    "h": 0.3,
+    "key": "S1",
+    "openingCenter": [-128.15,26.12],
+    "openingWidth": 6,
+    "desc": "南门廊·内侧门（靠立面中线）",
+    "oralLabel": "左边·内侧门",
+    "featured": false,
+    "finishBox": [-128.4,23.22,-124.6,29.02]
+   },
+   {
+    "id": "canteen.door.S2",
+    "x": -127,
+    "z": 32.66,
+    "h": 0.3,
+    "key": "S2",
+    "openingCenter": [-128.15,32.66],
+    "openingWidth": 6,
+    "desc": "南门廊·中门（tour.js“食堂南侧”）",
+    "oralLabel": "左中门",
+    "featured": true,
+    "finishBox": [-128.4,29.76,-124.6,35.56]
+   },
+   {
+    "id": "canteen.door.S3",
+    "x": -127,
+    "z": 39.19,
+    "h": 0.3,
+    "key": "S3",
+    "openingCenter": [-128.15,39.19],
+    "openingWidth": 6,
+    "desc": "南门廊·外侧门",
+    "oralLabel": "左边门",
+    "featured": false,
+    "finishBox": [-128.4,36.29,-124.6,42.09]
+   }
+  ],
+  "finishVolumes": [
+   {
+    "id": "portico.N",
+    "rect": [-128.4,-44.6,-123.9,-25.4],
+    "doors": [
+     "N1",
+     "N2",
+     "N3"
+    ]
+   },
+   {
+    "id": "portico.S",
+    "rect": [-128.4,23.1,-123.9,42.2],
+    "doors": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   }
+  ],
+  "finishRule": "玩家或 NPC 脚点进入任一 finishBox 或 finishVolume 即算冲线（任意门都可以）。featured=true 的 4 扇门挂“开饭啦”彩门和计分牌。",
+  "lanes": [
+   {
+    "id": "lane.lixing.N",
+    "from": "spawn.lixing.N62",
+    "width": 5,
+    "length": 295.7,
+    "points": [[61.76,-222.9],[57.5,-220.5],[46.5,-220.5],[45.5,-219.5],[30.5,-200.5],[24.5,-192.5],[24.5,-191.5],[16.5,-182.5],[16.5,-147.5],[-19.5,-113.5],[-60.5,-112.5],[-76.5,-95.5],[-76.5,-77.5],[-100.5,-52.5],[-112.5,-42.5],[-126.5,-41.5]],
+    "verified": false
+   },
+   {
+    "id": "lane.lixing.S",
+    "from": "spawn.lixing.S122",
+    "width": 5,
+    "length": 406.8,
+    "points": [[121.73,-192.2],[124.5,-186.5],[141.5,-167.5],[141.5,-81.5],[137.5,-62.5],[130.5,-57.5],[122.5,-50.5],[35.5,-50.5],[28.5,-46.5],[-88.5,-45.5],[-126.5,-41.5]],
+    "verified": true
+   },
+   {
+    "id": "lane.lixing.E",
+    "from": "spawn.lixing.E",
+    "width": 4,
+    "length": 384.4,
+    "points": [[141.2,-207.55],[138.5,-214.5],[137.5,-220.5],[46.5,-220.5],[45.5,-219.5],[30.5,-200.5],[24.5,-192.5],[24.5,-191.5],[16.5,-182.5],[16.5,-147.5],[-19.5,-113.5],[-60.5,-112.5],[-76.5,-95.5],[-76.5,-77.5],[-100.5,-52.5],[-112.5,-42.5],[-126.5,-41.5]],
+    "verified": false
+   },
+   {
+    "id": "lane.lixue.N",
+    "from": "spawn.lixue.N122",
+    "width": 5,
+    "length": 376.2,
+    "points": [[121.73,-153.32],[126.5,-151.5],[137.5,-151.5],[141.5,-145.5],[141.5,-81.5],[137.5,-62.5],[130.5,-57.5],[122.5,-50.5],[35.5,-50.5],[28.5,-46.5],[-88.5,-45.5],[-126.5,-41.5]],
+    "verified": true
+   },
+   {
+    "id": "lane.lixue.S",
+    "from": "spawn.lixue.S122",
+    "width": 5,
+    "length": 335.9,
+    "points": [[121.73,-122.62],[138.5,-102.5],[139.5,-80.5],[139.5,-72.5],[137.5,-62.5],[130.5,-57.5],[122.5,-50.5],[35.5,-50.5],[28.5,-46.5],[-88.5,-45.5],[-126.5,-41.5]],
+    "verified": true
+   },
+   {
+    "id": "lane.lixue.E",
+    "from": "spawn.lixue.E",
+    "width": 4,
+    "length": 345.4,
+    "points": [[141.2,-137.97],[141.5,-81.5],[137.5,-62.5],[130.5,-57.5],[122.5,-50.5],[35.5,-50.5],[28.5,-46.5],[-88.5,-45.5],[-126.5,-41.5]],
+    "verified": true
+   },
+   {
+    "id": "lane.lizhi.N",
+    "from": "spawn.lizhi.N122",
+    "width": 5,
+    "length": 312.7,
+    "points": [[121.73,-90.89],[125.5,-88.5],[137.5,-88.5],[140.5,-73.5],[138.5,-68.5],[137.5,-62.5],[130.5,-57.5],[122.5,-50.5],[35.5,-50.5],[28.5,-46.5],[-88.5,-45.5],[-126.5,-41.5]],
+    "verified": true
+   },
+   {
+    "id": "lane.lizhi.S",
+    "from": "spawn.lizhi.S62",
+    "width": 5,
+    "length": 193.1,
+    "points": [[61.76,-60.19],[50.5,-50.5],[35.5,-50.5],[28.5,-46.5],[-88.5,-45.5],[-126.5,-41.5]],
+    "verified": true
+   },
+   {
+    "id": "lane.lizhi.E",
+    "from": "spawn.lizhi.E",
+    "width": 4,
+    "length": 283.1,
+    "points": [[141.2,-75.54],[138.5,-68.5],[137.5,-62.5],[130.5,-57.5],[122.5,-50.5],[35.5,-50.5],[28.5,-46.5],[-88.5,-45.5],[-126.5,-41.5]],
+    "verified": true
+   },
+   {
+    "id": "lane.boxue.N",
+    "from": "spawn.boxue.N96",
+    "width": 5,
+    "length": 230.7,
+    "points": [[96.02,64.48],[79.5,48.5],[35.5,48.5],[29.5,44.5],[-78.5,44.5],[-83.5,42.5],[-126.5,39.5]],
+    "verified": true
+   },
+   {
+    "id": "lane.boxue.S",
+    "from": "spawn.boxue.S122",
+    "width": 5,
+    "length": 314.7,
+    "points": [[121.73,95.18],[127.5,93.5],[137.5,92.5],[137.5,66.5],[126.5,56.5],[124.5,56.5],[115.5,48.5],[35.5,48.5],[29.5,44.5],[-78.5,44.5],[-83.5,42.5],[-126.5,39.5]],
+    "verified": true
+   },
+   {
+    "id": "lane.nanzhong.N",
+    "from": "spawn.nanzhong.N122",
+    "width": 5,
+    "length": 347.2,
+    "points": [[121.73,134.06],[138.5,117.5],[137.5,66.5],[126.5,56.5],[124.5,56.5],[115.5,48.5],[35.5,48.5],[29.5,44.5],[-78.5,44.5],[-83.5,42.5],[-126.5,39.5]],
+    "verified": true
+   },
+   {
+    "id": "lane.nanzhong.S",
+    "from": "spawn.nanzhong.S122",
+    "width": 5,
+    "length": 385,
+    "points": [[121.73,164.76],[125.5,162.5],[137.5,162.5],[137.5,66.5],[126.5,56.5],[124.5,56.5],[115.5,48.5],[35.5,48.5],[29.5,44.5],[-78.5,44.5],[-83.5,42.5],[-126.5,39.5]],
+    "verified": true
+   },
+   {
+    "id": "lane.nannan.N",
+    "from": "spawn.nannan.N122",
+    "width": 5,
+    "length": 409.2,
+    "points": [[121.73,196.49],[138.5,178.5],[137.5,66.5],[126.5,56.5],[124.5,56.5],[115.5,48.5],[35.5,48.5],[29.5,44.5],[-78.5,44.5],[-83.5,42.5],[-126.5,39.5]],
+    "verified": true
+   },
+   {
+    "id": "lane.nannan.S",
+    "from": "spawn.nannan.S62",
+    "width": 5,
+    "length": 301.4,
+    "points": [[61.76,227.19],[54.5,225.5],[45.5,224.5],[24.5,200.5],[24.5,198.5],[16.5,189.5],[16.5,146.5],[3.5,133.5],[2.5,133.5],[-20.5,111.5],[-59.5,111.5],[-72.5,97.5],[-76.5,89.5],[-76.5,76.5],[-108.5,43.5],[-119.5,39.5],[-126.5,39.5]],
+    "verified": true
+   }
+  ],
+  "itemZones": [
+   {
+    "id": "zone.north_artery",
+    "rect": [-80,-55.6,140,-50.2],
+    "walkRatio": 1,
+    "label": "北干道 z≈-52.9",
+    "kinds": [
+     "pickup",
+     "mount",
+     "food",
+     "exam",
+     "obstacle"
+    ]
+   },
+   {
+    "id": "zone.south_artery",
+    "rect": [-80,48.2,140,53.8],
+    "walkRatio": 1,
+    "label": "南干道 z≈+51",
+    "kinds": [
+     "pickup",
+     "mount",
+     "food",
+     "exam",
+     "obstacle"
+    ]
+   },
+   {
+    "id": "zone.west_road_n",
+    "rect": [24.6,-240,30.6,-60],
+    "walkRatio": 1,
+    "label": "庭院西路北段 x≈27.6",
+    "kinds": [
+     "pickup",
+     "food",
+     "exam",
+     "obstacle"
+    ]
+   },
+   {
+    "id": "zone.west_road_s",
+    "rect": [24.6,60,30.6,240],
+    "walkRatio": 1,
+    "label": "庭院西路南段 x≈27.6",
+    "kinds": [
+     "pickup",
+     "food",
+     "exam",
+     "obstacle"
+    ]
+   },
+   {
+    "id": "zone.north_strip",
+    "rect": [30,-249.5,140,-247],
+    "walkRatio": 1,
+    "label": "北墙路 z≈-248",
+    "kinds": [
+     "food",
+     "exam"
+    ]
+   },
+   {
+    "id": "zone.south_strip",
+    "rect": [30,243.5,140,248.5],
+    "walkRatio": 1,
+    "label": "南墙路 z≈+246",
+    "kinds": [
+     "food",
+     "exam"
+    ]
+   },
+   {
+    "id": "zone.canteen_plaza",
+    "rect": [-118,-48,-90,46],
+    "walkRatio": 0.905,
+    "label": "食堂前广场",
+    "kinds": [
+     "food",
+     "exam",
+     "obstacle"
+    ],
+    "keepOutRadiusFromDoors": 6
+   },
+   {
+    "id": "zone.mid_lawn",
+    "rect": [34,-44,104,42],
+    "walkRatio": 0.967,
+    "label": "楼群西草坪（格物/知行楼与篮球场之间）",
+    "kinds": [
+     "pickup",
+     "mount",
+     "food"
+    ]
+   }
+  ],
+  "deanCheckpoints": [
+   {
+    "id": "canteen.dean.1",
+    "x": 27.6,
+    "z": -52.9,
+    "h": 0.15,
+    "label": "教导主任·十字路口"
+   },
+   {
+    "id": "canteen.dean.2",
+    "x": 27.6,
+    "z": 51,
+    "h": 0.15,
+    "label": "教导主任·南十字路口"
+   },
+   {
+    "id": "canteen.dean.3",
+    "x": -86,
+    "z": -1.4,
+    "h": 0.29,
+    "label": "教导主任·中心广场西口"
+   }
+  ],
+  "spawnRule": "玩家从 buildings[*].spawns 随机取一个（种子可控）；NPC 在 buildings[*].crowdBands 内随机采样出生点。每栋楼都要有 NPC，保证 6 路人流在干道汇合。",
+  "flowField": {
+   "cell": 1,
+   "bbox": [-134,-256,154,254],
+   "seeds": "canteen.doors[*]",
+   "agentClearance": 0.3,
+   "maxStep": 0.326,
+   "note": "运行时用 host.world.floor 重算，lanes 只作人流偏好与调试显示"
+  }
+ },
+ "escape": {
+  "bounds": {
+   "polygon": [[22,-46],[290,-46],[290,56],[172,58],[172,252.6],[22,252.6]],
+   "softMargin": 3,
+   "note": "第三关箱庭：南三栋教学楼＋楼间园林＋南墙后勤带＋东侧树带＋柳园＋东门广场。排除北侧大操场（z<-46）和东南水泥操场（x>172 且 z>58）。"
+  },
+  "alertZones": [
+   {
+    "id": "alert.gate",
+    "label": "门卫警戒区",
+    "polygon": [[232,-52],[284,-52],[284,52],[232,52]],
+    "detectMul": 1.5
+   },
+   {
+    "id": "alert.courts",
+    "label": "篮球场（无遮挡）",
+    "polygon": [[106,-39],[136,-39],[136,37],[106,37]],
+    "detectMul": 1.3
+   },
+   {
+    "id": "alert.cement",
+    "label": "水泥操场（越界即被发现）",
+    "polygon": [[172,58],[262,58],[262,250],[172,250]],
+    "onEnter": "wanted+1, broadcast, push back"
+   },
+   {
+    "id": "alert.playground",
+    "label": "北侧大操场（越界即被发现）",
+    "polygon": [[22,-60],[290,-60],[290,-46],[22,-46]],
+    "onEnter": "wanted+1, broadcast, push back"
+   }
+  ],
+  "start": {
+   "id": "escape.start",
+   "x": 96.02,
+   "z": 164.76,
+   "h": 0.02,
+   "door": "nanzhong.S96",
+   "face": 0,
+   "label": "南院中楼南门（L2 出楼点）"
+  },
+  "exits": [
+   {
+    "id": "exit.gate_main",
+    "kind": "gate",
+    "modelled": true,
+    "label": "东门（主校门）",
+    "trigger": [283,-55,300,55],
+    "approach": [
+     {
+      "id": "gate.lane.n",
+      "x": 262,
+      "z": -47.3,
+      "h": 0.21
+     },
+     {
+      "id": "gate.lane.nm",
+      "x": 262,
+      "z": -20.5,
+      "h": 0.21
+     },
+     {
+      "id": "gate.lane.sm",
+      "x": 262,
+      "z": 18.5,
+      "h": 0.21
+     },
+     {
+      "id": "gate.lane.s",
+      "x": 262,
+      "z": 45.6,
+      "h": 0.21
+     }
+    ],
+    "guardPost": {
+     "id": "gate.guard",
+     "x": 241.5,
+     "z": -34,
+     "h": 0.21,
+     "face": 1.5707963267948966
+    },
+    "routes": [
+     "disguise",
+     "decoy"
+    ]
+   },
+   {
+    "id": "exit.fence_cut",
+    "kind": "fence",
+    "modelled": true,
+    "label": "南围栏·后勤区东角（剪栅栏钻出）",
+    "at": {
+     "id": "fence.cut",
+     "x": 165,
+     "z": 251.2,
+     "h": 0.02
+    },
+    "wall": {
+     "axis": "z",
+     "value": 254,
+     "from": 160,
+     "to": 170
+    },
+    "routes": [
+     "pliers"
+    ]
+   },
+   {
+    "id": "exit.ladder_wall",
+    "kind": "wall",
+    "modelled": true,
+    "label": "南围墙·西段（梯子翻墙）",
+    "at": {
+     "id": "wall.climb",
+     "x": 40,
+     "z": 251.2,
+     "h": 0.02
+    },
+    "wall": {
+     "axis": "z",
+     "value": 254,
+     "from": 36,
+     "to": 44
+    },
+    "routes": [
+     "ladder"
+    ]
+   },
+   {
+    "id": "exit.side_gate",
+    "kind": "gate",
+    "modelled": false,
+    "label": "后勤侧门（模型无此门，由小游戏自建卡通门道具覆盖在围墙上）",
+    "at": {
+     "id": "side.gate",
+     "x": 100,
+     "z": 251.2,
+     "h": 0.02
+    },
+    "wall": {
+     "axis": "z",
+     "value": 254,
+     "from": 97,
+     "to": 103
+    },
+    "guardPost": {
+     "id": "side.guard",
+     "x": 104,
+     "z": 247.6,
+     "h": 0.15,
+     "face": -1.5707963267948966
+    },
+    "routes": [
+     "decoy"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "id": "item.pliers",
+    "x": 122,
+    "z": 236,
+    "h": 0.02,
+    "kind": "pliers",
+    "label": "后勤工具箱（钳子；密码=L2 文化橱窗上的校庆年份）",
+    "container": "toolbox"
+   },
+   {
+    "id": "item.ladder",
+    "x": 130,
+    "z": 100,
+    "h": 0.02,
+    "kind": "ladder",
+    "label": "楼间园林施工角（人字梯）"
+   },
+   {
+    "id": "item.clothes",
+    "x": 100,
+    "z": 232,
+    "h": 0.02,
+    "kind": "clothes",
+    "label": "后勤晾衣处（成年人便服）"
+   },
+   {
+    "id": "item.props",
+    "x": 122,
+    "z": 63.5,
+    "h": 0.02,
+    "kind": "teacherKit",
+    "label": "博学楼北门失物招领箱（眼镜+保温杯+教案）"
+   },
+   {
+    "id": "item.decoy",
+    "x": 121,
+    "z": 0,
+    "h": 0.21,
+    "kind": "decoyTrigger",
+    "label": "篮球场（好同学制造骚动的位置）"
+   },
+   {
+    "id": "item.radio",
+    "x": 140,
+    "z": 62.5,
+    "h": 0.02,
+    "kind": "radioRoom",
+    "label": "博学楼东北角（无好同学时：广播提前放学铃，备选调虎离山）",
+    "snappedFrom": [140,62]
+   }
+  ],
+  "hideSpots": [
+   {
+    "id": "hide.1",
+    "x": 94.8,
+    "z": 121.6,
+    "h": 0.15,
+    "type": "bush",
+    "label": "花坛南侧（楼间园林1）"
+   },
+   {
+    "id": "hide.2",
+    "x": 94.8,
+    "z": 175.2,
+    "h": 0.15,
+    "type": "bush",
+    "label": "花坛北侧（楼间园林2）"
+   },
+   {
+    "id": "hide.3",
+    "x": 80,
+    "z": 239.5,
+    "h": 0.02,
+    "type": "bin",
+    "label": "后勤垃圾站"
+   },
+   {
+    "id": "hide.4",
+    "x": 46,
+    "z": 233,
+    "h": 0.02,
+    "type": "bikeshed",
+    "label": "自行车棚"
+   },
+   {
+    "id": "hide.5",
+    "x": 122,
+    "z": 240.5,
+    "h": 0.02,
+    "type": "shed",
+    "label": "后勤仓库（可换装）"
+   },
+   {
+    "id": "hide.6",
+    "x": 176.06,
+    "z": -16.76,
+    "h": 0.02,
+    "type": "hedge",
+    "label": "柳园绿篱内",
+    "snappedFrom": [176,-17]
+   },
+   {
+    "id": "hide.7",
+    "x": 175.78,
+    "z": 15.13,
+    "h": 0.02,
+    "type": "hedge",
+    "label": "柳园绿篱内南",
+    "snappedFrom": [176,15]
+   },
+   {
+    "id": "hide.8",
+    "x": 161,
+    "z": 120,
+    "h": 0.02,
+    "type": "bush",
+    "label": "东侧树带"
+   },
+   {
+    "id": "hide.9",
+    "x": 161,
+    "z": 200,
+    "h": 0.02,
+    "type": "bush",
+    "label": "东侧树带南"
+   },
+   {
+    "id": "hide.10",
+    "x": 70,
+    "z": 62.5,
+    "h": 0.02,
+    "type": "bin",
+    "label": "博学楼北侧垃圾桶"
+   },
+   {
+    "id": "hide.11",
+    "x": 110,
+    "z": 62.5,
+    "h": 0.02,
+    "type": "box",
+    "label": "博学楼北侧纸箱"
+   },
+   {
+    "id": "hide.12",
+    "x": 140.75,
+    "z": 205.43,
+    "h": 0.02,
+    "type": "box",
+    "label": "南院南楼东端",
+    "snappedFrom": [140.5,205]
+   },
+   {
+    "id": "hide.13",
+    "x": 105,
+    "z": -40,
+    "h": 0.02,
+    "type": "bin",
+    "label": "篮球场西北角"
+   },
+   {
+    "id": "hide.14",
+    "x": 240,
+    "z": -46.5,
+    "h": 0.21,
+    "type": "hedge",
+    "label": "东门北侧绿篱"
+   },
+   {
+    "id": "hide.15",
+    "x": 38,
+    "z": 180,
+    "h": 0.02,
+    "type": "bush",
+    "label": "连廊西侧"
+   },
+   {
+    "id": "hide.16",
+    "x": 38,
+    "z": 110,
+    "h": 0.02,
+    "type": "bush",
+    "label": "连廊西侧北"
+   },
+   {
+    "id": "hide.17",
+    "x": 36,
+    "z": 240,
+    "h": 0.02,
+    "type": "box",
+    "label": "南墙西段"
+   },
+   {
+    "id": "hide.18",
+    "x": 150.5,
+    "z": 236,
+    "h": 0.15,
+    "type": "change",
+    "label": "后勤厕所（换装点）"
+   }
+  ],
+  "patrols": [
+   {
+    "id": "patrol.east_road",
+    "loop": false,
+    "points": [[147.7,-40],[147.7,245]],
+    "length": 285,
+    "verified": true
+   },
+   {
+    "id": "patrol.south_artery",
+    "loop": false,
+    "points": [[30,51],[170,51]],
+    "length": 140,
+    "verified": true
+   },
+   {
+    "id": "patrol.south_wall",
+    "loop": false,
+    "points": [[30,246],[148,246]],
+    "length": 118,
+    "verified": true
+   },
+   {
+    "id": "patrol.west_road",
+    "loop": false,
+    "points": [[27.6,-40],[27.6,245]],
+    "length": 285,
+    "verified": true
+   },
+   {
+    "id": "patrol.court1",
+    "loop": true,
+    "points": [[147.74,114.85],[104,114.85],[104,100],[130,100],[130,114.85]],
+    "length": 117.2,
+    "verified": false
+   },
+   {
+    "id": "patrol.court2",
+    "loop": true,
+    "points": [[147.74,180.62],[104,180.62],[104,190],[130,190],[130,180.62]],
+    "length": 106.2,
+    "verified": true
+   },
+   {
+    "id": "patrol.gate_pace",
+    "loop": false,
+    "points": [[236,-30],[236,30]],
+    "length": 60,
+    "verified": true
+   },
+   {
+    "id": "patrol.willow",
+    "loop": false,
+    "points": [[160,-12.15],[200,-12.15]],
+    "length": 40,
+    "verified": false
+   }
+  ],
+  "shortcuts": [
+   {
+    "id": "shortcut.boxue",
+    "label": "博学楼 穿楼门",
+    "a": {
+     "id": "sc.boxue.N",
+     "x": 96.02,
+     "z": 64.48,
+     "h": 0.02
+    },
+    "b": {
+     "id": "sc.boxue.S",
+     "x": 96.02,
+     "z": 95.18,
+     "h": 0.15
+    },
+    "unlockFrom": "S",
+    "note": "RE 式单向捷径：第一次只能从内部（S 侧）打开，之后双向"
+   },
+   {
+    "id": "shortcut.nanzhong",
+    "label": "南院中楼 穿楼门",
+    "a": {
+     "id": "sc.nanzhong.N",
+     "x": 121.73,
+     "z": 134.06,
+     "h": 0.02
+    },
+    "b": {
+     "id": "sc.nanzhong.S",
+     "x": 121.73,
+     "z": 164.76,
+     "h": 0.02
+    },
+    "unlockFrom": "S",
+    "note": "RE 式单向捷径：第一次只能从内部（S 侧）打开，之后双向"
+   },
+   {
+    "id": "shortcut.nannan",
+    "label": "南院南楼 穿楼门",
+    "a": {
+     "id": "sc.nannan.N",
+     "x": 64.01,
+     "z": 196.49,
+     "h": 0.02,
+     "snappedFrom": [61.76,196.49]
+    },
+    "b": {
+     "id": "sc.nannan.S",
+     "x": 61.76,
+     "z": 227.19,
+     "h": 0.02
+    },
+    "unlockFrom": "S",
+    "note": "RE 式单向捷径：第一次只能从内部（S 侧）打开，之后双向"
+   }
+  ],
+  "cctv": [
+   {
+    "id": "cctv.1",
+    "x": 138.5,
+    "z": 64,
+    "h": 0.02,
+    "yaw": 2.356194490192345,
+    "fov": 1,
+    "range": 16,
+    "poleHeight": 3.2
+   },
+   {
+    "id": "cctv.2",
+    "x": 148,
+    "z": 140,
+    "h": 0.15,
+    "yaw": 3.141592653589793,
+    "fov": 1,
+    "range": 16,
+    "poleHeight": 3.2
+   },
+   {
+    "id": "cctv.3",
+    "x": 236,
+    "z": -20,
+    "h": 0.21,
+    "yaw": 1.5707963267948966,
+    "fov": 1,
+    "range": 16,
+    "poleHeight": 3.2
+   },
+   {
+    "id": "cctv.4",
+    "x": 60,
+    "z": 244,
+    "h": 0.15,
+    "yaw": 0,
+    "fov": 1,
+    "range": 16,
+    "poleHeight": 3.2
+   }
+  ]
+ },
+ "validation": {
+  "method": "node work/v6/minigames/test/anchors-check.mjs（Gemini 按 DESIGN_AND_ARCH.md §8.3 实现；本次由临时脚本执行同一算法）",
+  "pointCount": 90,
+  "snapped": 14,
+  "failed": [],
+  "pointsOutsideEscapeBounds": [
+   "hide.14",
+   "gate.lane.n"
+  ],
+  "unreachableFromEscapeStart": [
+   "hide.12"
+  ],
+  "regions": [
+   {
+    "id": "band.lixing.N",
+    "samples": 336,
+    "walkable": 336,
+    "ratio": 1
+   },
+   {
+    "id": "band.lixing.S",
+    "samples": 336,
+    "walkable": 280,
+    "ratio": 0.833
+   },
+   {
+    "id": "band.lixue.N",
+    "samples": 336,
+    "walkable": 280,
+    "ratio": 0.833
+   },
+   {
+    "id": "band.lixue.S",
+    "samples": 336,
+    "walkable": 280,
+    "ratio": 0.833
+   },
+   {
+    "id": "band.lizhi.N",
+    "samples": 336,
+    "walkable": 280,
+    "ratio": 0.833
+   },
+   {
+    "id": "band.lizhi.S",
+    "samples": 336,
+    "walkable": 324,
+    "ratio": 0.964
+   },
+   {
+    "id": "band.boxue.N",
+    "samples": 336,
+    "walkable": 336,
+    "ratio": 1
+   },
+   {
+    "id": "band.boxue.S",
+    "samples": 336,
+    "walkable": 278,
+    "ratio": 0.827
+   },
+   {
+    "id": "band.nanzhong.N",
+    "samples": 336,
+    "walkable": 280,
+    "ratio": 0.833
+   },
+   {
+    "id": "band.nanzhong.S",
+    "samples": 336,
+    "walkable": 280,
+    "ratio": 0.833
+   },
+   {
+    "id": "band.nannan.N",
+    "samples": 336,
+    "walkable": 279,
+    "ratio": 0.83
+   },
+   {
+    "id": "band.nannan.S",
+    "samples": 336,
+    "walkable": 336,
+    "ratio": 1
+   },
+   {
+    "id": "zone.north_artery",
+    "samples": 1100,
+    "walkable": 1100,
+    "ratio": 1
+   },
+   {
+    "id": "zone.south_artery",
+    "samples": 1320,
+    "walkable": 1320,
+    "ratio": 1
+   },
+   {
+    "id": "zone.west_road_n",
+    "samples": 1080,
+    "walkable": 1080,
+    "ratio": 1
+   },
+   {
+    "id": "zone.west_road_s",
+    "samples": 1080,
+    "walkable": 1080,
+    "ratio": 1
+   },
+   {
+    "id": "zone.north_strip",
+    "samples": 220,
+    "walkable": 220,
+    "ratio": 1
+   },
+   {
+    "id": "zone.south_strip",
+    "samples": 550,
+    "walkable": 550,
+    "ratio": 1
+   },
+   {
+    "id": "zone.canteen_plaza",
+    "samples": 2632,
+    "walkable": 2381,
+    "ratio": 0.905
+   },
+   {
+    "id": "zone.mid_lawn",
+    "samples": 6020,
+    "walkable": 5820,
+    "ratio": 0.967
+   }
+  ],
+  "polylines": [
+   {
+    "id": "approach.N1",
+    "vertices": 2,
+    "length": 15,
+    "result": "ok"
+   },
+   {
+    "id": "approach.N2",
+    "vertices": 2,
+    "length": 15,
+    "result": "ok"
+   },
+   {
+    "id": "approach.N3",
+    "vertices": 2,
+    "length": 15,
+    "result": "FAIL"
+   },
+   {
+    "id": "approach.S1",
+    "vertices": 2,
+    "length": 15,
+    "result": "ok"
+   },
+   {
+    "id": "approach.S2",
+    "vertices": 2,
+    "length": 15,
+    "result": "ok"
+   },
+   {
+    "id": "approach.S3",
+    "vertices": 2,
+    "length": 15,
+    "result": "FAIL"
+   },
+   {
+    "id": "lane.lixing.N",
+    "vertices": 16,
+    "length": 295.7,
+    "result": "FAIL -3"
+   },
+   {
+    "id": "lane.lixing.S",
+    "vertices": 11,
+    "length": 406.8,
+    "result": "ok"
+   },
+   {
+    "id": "lane.lixing.E",
+    "vertices": 17,
+    "length": 384.4,
+    "result": "FAIL -4"
+   },
+   {
+    "id": "lane.lixue.N",
+    "vertices": 12,
+    "length": 376.2,
+    "result": "ok"
+   },
+   {
+    "id": "lane.lixue.S",
+    "vertices": 11,
+    "length": 335.9,
+    "result": "ok"
+   },
+   {
+    "id": "lane.lixue.E",
+    "vertices": 9,
+    "length": 345.4,
+    "result": "ok"
+   },
+   {
+    "id": "lane.lizhi.N",
+    "vertices": 12,
+    "length": 312.7,
+    "result": "ok"
+   },
+   {
+    "id": "lane.lizhi.S",
+    "vertices": 6,
+    "length": 193.1,
+    "result": "ok"
+   },
+   {
+    "id": "lane.lizhi.E",
+    "vertices": 9,
+    "length": 283.1,
+    "result": "ok"
+   },
+   {
+    "id": "lane.boxue.N",
+    "vertices": 7,
+    "length": 230.7,
+    "result": "ok"
+   },
+   {
+    "id": "lane.boxue.S",
+    "vertices": 12,
+    "length": 314.7,
+    "result": "ok"
+   },
+   {
+    "id": "lane.nanzhong.N",
+    "vertices": 11,
+    "length": 347.2,
+    "result": "ok"
+   },
+   {
+    "id": "lane.nanzhong.S",
+    "vertices": 12,
+    "length": 385,
+    "result": "ok"
+   },
+   {
+    "id": "lane.nannan.N",
+    "vertices": 11,
+    "length": 409.2,
+    "result": "ok"
+   },
+   {
+    "id": "lane.nannan.S",
+    "vertices": 17,
+    "length": 301.4,
+    "result": "ok"
+   },
+   {
+    "id": "patrol.east_road",
+    "vertices": 2,
+    "length": 285,
+    "result": "ok"
+   },
+   {
+    "id": "patrol.south_artery",
+    "vertices": 2,
+    "length": 140,
+    "result": "ok"
+   },
+   {
+    "id": "patrol.south_wall",
+    "vertices": 2,
+    "length": 118,
+    "result": "ok"
+   },
+   {
+    "id": "patrol.west_road",
+    "vertices": 2,
+    "length": 285,
+    "result": "ok"
+   },
+   {
+    "id": "patrol.court1",
+    "vertices": 5,
+    "length": 117.2,
+    "result": "FAIL 2,-3"
+   },
+   {
+    "id": "patrol.court2",
+    "vertices": 5,
+    "length": 106.2,
+    "result": "ok"
+   },
+   {
+    "id": "patrol.gate_pace",
+    "vertices": 2,
+    "length": 60,
+    "result": "ok"
+   },
+   {
+    "id": "patrol.willow",
+    "vertices": 2,
+    "length": 40,
+    "result": "FAIL 0,-1"
+   },
+   {
+    "id": "gate.gate.lane.n",
+    "vertices": 2,
+    "length": 54,
+    "result": "ok"
+   },
+   {
+    "id": "gate.gate.lane.nm",
+    "vertices": 2,
+    "length": 54,
+    "result": "ok"
+   },
+   {
+    "id": "gate.gate.lane.sm",
+    "vertices": 2,
+    "length": 54,
+    "result": "ok"
+   },
+   {
+    "id": "gate.gate.lane.s",
+    "vertices": 2,
+    "length": 54,
+    "result": "ok"
+   }
+  ]
+ }
+}
